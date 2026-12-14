@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+<title>Colles du jour</title>
+<style>
+:root{
+  --bg:#f5f4f0; --surface:#ffffff; --text:#1b1c20; --muted:#686b73; --line:#e3e1da;
+  --accent:#2350b8; --accent-soft:#e9effc;
+  --phys:#3f6fb8; --phys-bg:#e4edf9;
+  --chim:#9a7100; --chim-bg:#fcf0c8;
+  --math:#c03d3d; --math-bg:#fbe4e4;
+  --angl:#5f53a0; --angl-bg:#ebe8f7;
+  --fr:#7d6c0c; --fr-bg:#f8f3d3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141518; --surface:#1e2024; --text:#ecebe7; --muted:#9a9ca3; --line:#2e3036;
+    --accent:#8fb0ff; --accent-soft:#1f2a44;
+    --phys:#8fb3ea; --phys-bg:#1d2a3d;
+    --chim:#e9c55a; --chim-bg:#332a10;
+    --math:#f08f8f; --math-bg:#3a1f22;
+    --angl:#b4a9f0; --angl-bg:#28243f;
+    --fr:#d9c868; --fr-bg:#2f2c14;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141518; --surface:#1e2024; --text:#ecebe7; --muted:#9a9ca3; --line:#2e3036;
+  --accent:#8fb0ff; --accent-soft:#1f2a44;
+  --phys:#8fb3ea; --phys-bg:#1d2a3d;
+  --chim:#e9c55a; --chim-bg:#332a10;
+  --math:#f08f8f; --math-bg:#3a1f22;
+  --angl:#b4a9f0; --angl-bg:#28243f;
+  --fr:#d9c868; --fr-bg:#2f2c14;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding:max(16px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));
+}
+main{max-width:520px; margin:0 auto}
+.kicker{font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:4px 0 2px}
+h1{font-size:30px; line-height:1.15; margin:0 0 10px; font-weight:750; letter-spacing:-.01em}
+.chip{display:inline-block; font-size:13px; font-weight:600; padding:3px 10px; border-radius:999px; background:var(--surface); border:1px solid var(--line); color:var(--muted)}
+.nav{display:flex; gap:8px; margin:16px 0 18px}
+.nav button{
+  flex:1; min-height:44px; border-radius:12px; border:1px solid var(--line); background:var(--surface);
+  color:var(--text); font:inherit; font-weight:600; cursor:pointer;
+}
+.nav button.arrow{flex:0 0 52px; font-size:22px; line-height:1}
+.nav button:disabled{opacity:.4; cursor:default}
+.mine{
+  background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius:14px; padding:12px 14px; margin:0 0 16px; font-size:15px;
+}
+.mine b{color:var(--accent)}
+.mine .sub{color:var(--muted); font-size:14px; margin-top:2px}
+.list{display:flex; flex-direction:column; gap:10px}
+.colle{
+  display:flex; gap:14px; background:var(--surface); border:1px solid var(--line);
+  border-left:6px solid var(--c); border-radius:14px; padding:12px 14px;
+}
+.colle .time{flex:0 0 58px; display:flex; flex-direction:column; font-variant-numeric:tabular-nums}
+.colle .start{font-size:19px; font-weight:750}
+.colle .end{font-size:13px; color:var(--muted)}
+.colle .body{flex:1; min-width:0}
+.colle .top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.subj{font-size:13px; font-weight:700; padding:2px 8px; border-radius:6px; background:var(--cbg); color:var(--c)}
+.room{font-weight:700; font-variant-numeric:tabular-nums}
+.tag{font-size:12px; font-weight:700; padding:2px 7px; border-radius:6px; background:var(--accent); color:var(--surface)}
+.tag.live{background:var(--math)}
+.prof{color:var(--muted); font-size:14px; margin-top:2px}
+.grp{margin-top:6px; font-size:15px}
+.grp b{font-weight:700}
+.colle.me{box-shadow:0 0 0 2px var(--accent)}
+.colle.past{opacity:.5}
+.s-phys{--c:var(--phys); --cbg:var(--phys-bg)}
+.s-chim{--c:var(--chim); --cbg:var(--chim-bg)}
+.s-math{--c:var(--math); --cbg:var(--math-bg)}
+.s-angl{--c:var(--angl); --cbg:var(--angl-bg)}
+.s-fr{--c:var(--fr); --cbg:var(--fr-bg)}
+.empty{background:var(--surface); border:1px dashed var(--line); border-radius:14px; padding:18px 16px; text-align:center}
+.empty p{margin:0}
+.empty .big{font-size:18px; font-weight:700; margin-bottom:2px}
+.empty .muted{color:var(--muted); font-size:14px}
+h2{font-size:15px; margin:22px 0 10px; color:var(--muted); font-weight:650}
+h2 button{all:unset; color:var(--accent); cursor:pointer; font-weight:650}
+.who{margin-top:28px; padding-top:18px; border-top:1px solid var(--line)}
+.who label{display:block; font-weight:650; margin-bottom:6px}
+.who select{
+  width:100%; min-height:44px; font:inherit; color:var(--text); background:var(--surface);
+  border:1px solid var(--line); border-radius:12px; padding:0 12px;
+}
+.who .hint{color:var(--muted); font-size:13px; margin:6px 0 0}
+footer{color:var(--muted); font-size:12.5px; margin-top:22px; text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker" id="kicker">Aujourd'hui</p>
+  <h1 id="date">…</h1>
+  <span class="chip" id="week"></span>
+
+  <div class="nav">
+    <button class="arrow" id="prev" aria-label="Jour précédent">‹</button>
+    <button id="today">Aujourd'hui</button>
+    <button class="arrow" id="next" aria-label="Jour suivant">›</button>
+  </div>
+
+  <div id="mine"></div>
+  <div id="content"></div>
+
+  <div class="who">
+    <label for="moi">Qui es-tu ?</label>
+    <select id="moi"></select>
+    <p class="hint">Facultatif : tes colles seront entourées et ta prochaine colle s'affichera en haut. Ce choix reste sur ton téléphone.</p>
+  </div>
+
+  <footer>D'après le colloscope TPC1 (version « nouveau »). En cas de doute, le colloscope officiel fait foi.</footer>
+</main>
+
+<script>
+// ---------- Données du colloscope ----------
+const GROUPES = {
+  1: ["Imène S.", "Kylian A.", "Adrien M."],
+  2: ["Nelly B.", "Thao N.", "Nino F."],
+  3: ["Clément C.", "Maëva D.", "Paul D."],
+  4: ["Anahid E.", "Solal G."]
+};
+const BINOMES_FR = {
+  F1: ["Imène S.", "Nelly B."],
+  F2: ["Kylian A.", "Thao N."],
+  F3: ["Adrien M.", "Nino F."],
+  F4: ["Clément C.", "Anahid E."],
+  F5: ["Maëva D.", "Solal G."],
+  F6: ["Paul D."]
+};
+// jour : 1 = lundi … 5 = vendredi
+const CRENEAUX = {
+  ramozzi:     {m:"chim", matiere:"Chimie",   prof:"M. Ramozzi",   jour:1, debut:"15:55", fin:"16:50", salle:"A216C"},
+  gent:        {m:"chim", matiere:"Chimie",   prof:"Mme Gent",     jour:1, debut:"17:45", fin:"18:40", salle:"A216C"},
+  george:      {m:"chim", matiere:"Chimie",   prof:"M. George",    jour:2, debut:"12:05", fin:"13:00", salle:"DA145"},
+  hillion_mar: {m:"angl", matiere:"Anglais",  prof:"Mme Hillion",  jour:2, debut:"12:05", fin:"13:00", salle:"DA253"},
+  fr:          {m:"fr",   matiere:"Français", prof:"Mme Callot",   jour:2, debut:"12:20", fin:"13:50", salle:"DA245"},
+  phys1:       {m:"phys", matiere:"Physique", prof:"Mme Tallegas", jour:3, debut:"12:05", fin:"13:00", salle:"DA113"},
+  guise1:      {m:"math", matiere:"Maths",    prof:"M. Guise",     jour:3, debut:"12:05", fin:"13:00", salle:"DA145"},
+  phys2:       {m:"phys", matiere:"Physique", prof:"Mme Tallegas", jour:3, debut:"12:55", fin:"13:50", salle:"DA113"},
+  guise2:      {m:"math", matiere:"Maths",    prof:"M. Guise",     jour:3, debut:"12:55", fin:"13:50", salle:"DA145"},
+  hibou1:      {m:"math", matiere:"Maths",    prof:"M. Hibou",     jour:4, debut:"12:05", fin:"13:00", salle:"DA110"},
+  hibou2:      {m:"math", matiere:"Maths",    prof:"M. Hibou",     jour:4, debut:"12:55", fin:"13:50", salle:"DA110"},
+  hillion_jeu: {m:"angl", matiere:"Anglais",  prof:"Mme Hillion",  jour:4, debut:"12:55", fin:"13:50", salle:"DA253"}
+};
+// Une entrée par semaine, à partir du lundi 7 septembre 2026.
+// Nombre = numéro de semaine de colles ; texte = vacances ; null = semaine sans colles.
+const PREMIER_LUNDI = [2026, 9, 7];
+const SEMAINES = [
+  null, 1, 2, 3, 4, 5, "Toussaint", "Toussaint", 6, null, 7, 8, 9, 10, null, "Noël", "Noël",
+  11, 12, 13, 14, 15, 16, "Hiver", "Hiver", 17, 18, 19, 20, 21, 22, "Printemps", "Printemps",
+  23, null, 24, 25, 26, 27, 28, 29, 30
+];
+const VACANCES = {Toussaint:"Vacances de la Toussaint", "Noël":"Vacances de Noël", Hiver:"Vacances d'hiver", Printemps:"Vacances de printemps"};
+// Pour chaque semaine : groupe (1 à 4) ou binôme de français (F1 à F6) de chaque créneau
+const COLLES = {
+  1: {"phys1": 1, "phys2": 2, "ramozzi": 3, "george": 4, "guise1": 3, "guise2": 4, "hibou1": 1, "hibou2": 2, "hillion_mar": 3, "hillion_jeu": 4},
+  2: {"phys1": 3, "phys2": 4, "ramozzi": 1, "george": 2, "guise1": 1, "guise2": 2, "hibou1": 3, "hibou2": 4, "hillion_mar": 1, "hillion_jeu": 2},
+  3: {"ramozzi": 4},
+  4: {},
+  5: {"phys1": 2, "phys2": 1, "george": 3, "guise1": 4, "guise2": 3, "hibou1": 2, "hibou2": 1, "hillion_mar": 4, "hillion_jeu": 3},
+  6: {"phys1": 4, "phys2": 3, "ramozzi": 2, "george": 1, "guise1": 2, "guise2": 1, "hibou1": 4, "hibou2": 3, "hillion_mar": 2, "hillion_jeu": 1, "fr": "F4"},
+  7: {"phys1": 1, "phys2": 2, "ramozzi": 3, "george": 4, "guise1": 3, "guise2": 4, "hibou1": 1, "hibou2": 2, "hillion_mar": 3, "hillion_jeu": 4, "fr": "F1"},
+  8: {"phys1": 3, "phys2": 4, "ramozzi": 1, "george": 2, "guise1": 1, "guise2": 2, "hibou1": 3, "hibou2": 4, "hillion_mar": 1, "hillion_jeu": 2, "fr": "F5"},
+  9: {"phys1": 2, "phys2": 1, "ramozzi": 4, "george": 3, "guise1": 4, "guise2": 3, "hibou1": 2, "hibou2": 1, "hillion_mar": 4, "hillion_jeu": 3, "fr": "F2"},
+  10: {"phys1": 4, "phys2": 3, "ramozzi": 2, "george": 1, "guise1": 2, "guise2": 1, "hibou1": 4, "hibou2": 3, "hillion_mar": 2, "hillion_jeu": 1, "fr": "F6"},
+  11: {"phys1": 1, "phys2": 2, "ramozzi": 3, "george": 4, "guise1": 3, "guise2": 4, "hibou1": 1, "hibou2": 2, "hillion_mar": 3, "hillion_jeu": 4, "fr": "F3"},
+  12: {"phys1": 3, "phys2": 4, "ramozzi": 1, "george": 2, "guise1": 1, "guise2": 2, "hibou1": 3, "hibou2": 4, "hillion_mar": 1, "hillion_jeu": 2},
+  13: {"phys1": 2, "phys2": 1, "ramozzi": 4, "george": 3, "guise1": 4, "guise2": 3, "hibou1": 2, "hibou2": 1, "hillion_mar": 4, "hillion_jeu": 3},
+  14: {"phys1": 4, "phys2": 3, "ramozzi": 2, "george": 1, "guise1": 2, "guise2": 1, "hibou1": 4, "hibou2": 3, "hillion_mar": 2, "hillion_jeu": 1, "fr": "F4"},
+  15: {"phys1": 1, "phys2": 2, "ramozzi": 3, "george": 4, "guise1": 3, "guise2": 4, "hibou1": 1, "hibou2": 2, "hillion_mar": 3, "hillion_jeu": 4, "fr": "F1"},
+  16: {"phys1": 3, "phys2": 4, "ramozzi": 1, "george": 2, "guise1": 1, "guise2": 2, "hibou1": 3, "hibou2": 4, "hillion_mar": 1, "hillion_jeu": 2, "fr": "F5"},
+  17: {"phys1": 2, "phys2": 1, "gent": 4, "george": 3, "guise1": 4, "guise2": 3, "hibou1": 2, "hibou2": 1, "hillion_mar": 4, "hillion_jeu": 3, "fr": "F2"},
+  18: {"phys1": 4, "phys2": 3, "gent": 2, "george": 1, "guise1": 2, "guise2": 1, "hibou1": 4, "hibou2": 3, "hillion_mar": 2, "hillion_jeu": 1, "fr": "F6"},
+  19: {"phys1": 1, "phys2": 2, "gent": 3, "george": 4, "guise1": 3, "guise2": 4, "hibou1": 1, "hibou2": 2, "hillion_mar": 3, "hillion_jeu": 4, "fr": "F3"},
+  20: {"phys1": 3, "phys2": 4, "gent": 1, "george": 2, "guise1": 1, "guise2": 2, "hibou1": 3, "hibou2": 4, "hillion_mar": 1, "hillion_jeu": 2},
+  21: {"phys1": 2, "phys2": 1, "gent": 4, "george": 3, "guise1": 4, "guise2": 3, "hibou1": 2, "hibou2": 1, "hillion_mar": 4, "hillion_jeu": 3},
+  22: {"phys1": 4, "phys2": 3, "gent": 2, "george": 1, "guise1": 2, "guise2": 1, "hibou1": 4, "hibou2": 3, "hillion_mar": 2, "hillion_jeu": 1},
+  23: {"phys1": 1, "phys2": 2, "gent": 3, "george": 4, "guise1": 3, "guise2": 4, "hibou1": 1, "hibou2": 2, "hillion_mar": 3, "hillion_jeu": 4, "fr": "F4"},
+  24: {"phys1": 3, "phys2": 4, "gent": 1, "george": 2, "guise1": 1, "guise2": 2, "hibou1": 3, "hibou2": 4, "hillion_mar": 1, "hillion_jeu": 2, "fr": "F1"},
+  25: {"phys1": 2, "phys2": 1, "gent": 4, "george": 3, "guise1": 4, "guise2": 3, "hibou1": 2, "hibou2": 1, "hillion_mar": 4, "hillion_jeu": 3, "fr": "F5"},
+  26: {"phys1": 4, "phys2": 3, "gent": 2, "george": 1, "guise1": 2, "guise2": 1, "hibou1": 4, "hibou2": 3, "hillion_mar": 2, "hillion_jeu": 1, "fr": "F2"},
+  27: {"phys1": 1, "phys2": 2, "gent": 3, "george": 4, "guise1": 3, "guise2": 4, "hibou1": 1, "hibou2": 2, "hillion_mar": 3, "hillion_jeu": 4, "fr": "F6"},
+  28: {"phys1": 3, "phys2": 4, "gent": 1, "george": 2, "guise1": 1, "guise2": 2, "hibou1": 3, "hibou2": 4, "hillion_mar": 1, "hillion_jeu": 2, "fr": "F3"},
+  29: {"phys1": 2, "phys2": 1, "gent": 4, "george": 3, "guise1": 4, "guise2": 3, "hibou1": 2, "hibou2": 1, "hillion_mar": 4, "hillion_jeu": 3},
+  30: {"phys1": 4, "phys2": 3, "gent": 2, "george": 1, "guise1": 2, "guise2": 1, "hibou1": 4, "hibou2": 3, "hillion_mar": 2, "hillion_jeu": 1}
+};
+
+// ---------- Outils de date ----------
+const JOUR_MS = 86400000;
+const debutAnnee = new Date(PREMIER_LUNDI[0], PREMIER_LUNDI[1] - 1, PREMIER_LUNDI[2]);
+const fmtJour = new Intl.DateTimeFormat("fr-FR", {weekday:"long", day:"numeric", month:"long"});
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const sansHeure = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const ajoute = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const memeJour = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+const heure = hm => { const [h, m] = hm.split(":"); return h + "h" + (m === "00" ? "" : m); };
+const minutes = hm => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
+
+function maintenant(){
+  // ?d=2027-01-06 (et éventuellement &t=12:30) pour simuler une date
+  const p = new URLSearchParams(location.search);
+  const d = p.get("d");
+  if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) {
+    const [y, mo, da] = d.split("-").map(Number);
+    const [h, mi] = (p.get("t") || "08:00").split(":").map(Number);
+    return new Date(y, mo - 1, da, h || 0, mi || 0);
+  }
+  return new Date();
+}
+
+function semaineDe(date){
+  const i = Math.floor(Math.round((sansHeure(date) - debutAnnee) / JOUR_MS) / 7);
+  if (i < 0) return {type:"avant"};
+  if (i >= SEMAINES.length) return {type:"apres"};
+  const s = SEMAINES[i];
+  if (typeof s === "number") return {type:"colles", n:s};
+  if (s) return {type:"vacances", nom:VACANCES[s]};
+  return {type:"vide"};
+}
+
+function collesDu(date){
+  const sem = semaineDe(date);
+  if (sem.type !== "colles") return [];
+  const jour = date.getDay();
+  const semaine = COLLES[sem.n] || {};
+  return Object.keys(semaine)
+    .filter(k => CRENEAUX[k].jour === jour)
+    .map(k => ({...CRENEAUX[k], cle:k, groupe:semaine[k]}))
+    .sort((a, b) => a.debut.localeCompare(b.debut) || a.matiere.localeCompare(b.matiere));
+}
+
+function membres(c){ return c.cle === "fr" ? (BINOMES_FR[c.groupe] || []) : (GROUPES[c.groupe] || []); }
+function estAMoi(c, moi){ return !!moi && membres(c).includes(moi); }
+
+function prochainJourAvecColles(date){
+  for (let i = 1; i <= 200; i++) {
+    const d = ajoute(date, i);
+    if (collesDu(d).length) return d;
+  }
+  return null;
+}
+
+function maProchaineColle(moi, now){
+  if (!moi) return null;
+  const today = sansHeure(now);
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  for (let i = 0; i <= 300; i++) {
+    const d = ajoute(today, i);
+    for (const c of collesDu(d)) {
+      if (!estAMoi(c, moi)) continue;
+      if (i === 0 && minutes(c.fin) <= nowMin) continue;
+      return {date:d, colle:c};
+    }
+  }
+  return null;
+}
+
+// ---------- Préférence « qui es-tu » ----------
+const CLE_MOI = "colles-tpc1-moi";
+function lireMoi(){ try { return localStorage.getItem(CLE_MOI) || ""; } catch(e) { return ""; } }
+function ecrireMoi(v){ try { v ? localStorage.setItem(CLE_MOI, v) : localStorage.removeItem(CLE_MOI); } catch(e) {} }
+
+// ---------- Affichage ----------
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const NOW = maintenant();
+let jourVu = sansHeure(NOW);
+let moi = lireMoi();
+
+function carte(c, opts){
+  const m = membres(c);
+  const libGroupe = c.cle === "fr" ? "Binôme " + c.groupe : "Groupe " + c.groupe;
+  let etat = "", classe = "";
+  if (opts.aujourdhui) {
+    const n = NOW.getHours() * 60 + NOW.getMinutes();
+    if (n >= minutes(c.fin)) { classe = " past"; }
+    else if (n >= minutes(c.debut)) { etat = '<span class="tag live">En cours</span>'; }
+  }
+  const aMoi = estAMoi(c, moi);
+  return `<article class="colle s-${c.m}${aMoi ? " me" : ""}${classe}">
+    <div class="time"><span class="start">${heure(c.debut)}</span><span class="end">→ ${heure(c.fin)}</span></div>
+    <div class="body">
+      <div class="top"><span class="subj">${esc(c.matiere)}</span><span class="room">${esc(c.salle)}</span>${aMoi ? '<span class="tag">Toi</span>' : ""}${etat}</div>
+      <div class="prof">${esc(c.prof)}</div>
+      <div class="grp"><b>${esc(libGroupe)}</b> · ${esc(m.join(", "))}</div>
+    </div>
+  </article>`;
+}
+
+function liste(colles, date){
+  const aujourdhui = memeJour(date, NOW);
+  return `<div class="list">${colles.map(c => carte(c, {aujourdhui})).join("")}</div>`;
+}
+
+function messageVide(date){
+  const sem = semaineDe(date);
+  const estAujourdhui = memeJour(date, NOW);
+  const jour = date.getDay();
+  if (sem.type === "vacances") return [sem.nom, "Pas de colles pendant les vacances."];
+  if (sem.type === "apres") return ["Année terminée", "Le colloscope s'arrête le 25 juin 2027."];
+  if (sem.type === "avant") return ["Pas encore commencé", "Les colles commencent le 14 septembre 2026."];
+  if (jour === 0 || jour === 6) return ["C'est le week-end", "Pas de colles."];
+  if (sem.type === "vide") return ["Semaine sans colles", "Aucune colle prévue cette semaine."];
+  return [estAujourdhui ? "Pas de colle aujourd'hui" : "Pas de colle ce jour-là", ""];
+}
+
+function rendre(){
+  const estAujourdhui = memeJour(jourVu, NOW);
+  const diff = Math.round((jourVu - sansHeure(NOW)) / JOUR_MS);
+  $("kicker").textContent = estAujourdhui ? "Aujourd'hui" : diff === 1 ? "Demain" : diff === -1 ? "Hier" : "Colles du";
+  $("date").textContent = cap(fmtJour.format(jourVu));
+  const sem = semaineDe(jourVu);
+  $("week").textContent = sem.type === "colles" ? "Semaine " + sem.n
+    : sem.type === "vacances" ? sem.nom
+    : sem.type === "vide" ? "Semaine sans colles" : "Hors année";
+  $("today").disabled = estAujourdhui;
+
+  // Ma prochaine colle
+  const p = maProchaineColle(moi, NOW);
+  if (moi && p) {
+    const quand = memeJour(p.date, NOW) ? "aujourd'hui" : memeJour(p.date, ajoute(sansHeure(NOW), 1)) ? "demain" : fmtJour.format(p.date);
+    $("mine").innerHTML = `<div class="mine">${esc(moi.split(" ")[0])}, ta prochaine colle : <b>${esc(p.colle.matiere)}</b>, ${esc(quand)} à ${heure(p.colle.debut)}
+      <div class="sub">Salle ${esc(p.colle.salle)} · ${esc(p.colle.prof)}</div></div>`;
+  } else if (moi) {
+    $("mine").innerHTML = `<div class="mine">${esc(moi.split(" ")[0])}, plus de colle prévue cette année.</div>`;
+  } else {
+    $("mine").innerHTML = "";
+  }
+
+  const colles = collesDu(jourVu);
+  let html = "";
+  if (colles.length) {
+    html = liste(colles, jourVu);
+  } else {
+    const [titre, sous] = messageVide(jourVu);
+    html = `<div class="empty"><p class="big">${esc(titre)}</p>${sous ? `<p class="muted">${esc(sous)}</p>` : ""}</div>`;
+    const suivant = prochainJourAvecColles(jourVu);
+    if (suivant) {
+      html += `<h2>Prochaines colles · <button data-aller="${suivant.getTime()}">${esc(fmtJour.format(suivant))}</button></h2>`;
+      html += liste(collesDu(suivant), suivant);
+    }
+  }
+  $("content").innerHTML = html;
+  const b = document.querySelector("[data-aller]");
+  if (b) b.addEventListener("click", () => { jourVu = new Date(Number(b.dataset.aller)); rendre(); window.scrollTo(0, 0); });
+}
+
+function decale(sens){
+  let d = ajoute(jourVu, sens);
+  while (d.getDay() === 0 || d.getDay() === 6) d = ajoute(d, sens);
+  jourVu = d;
+  rendre();
+}
+
+// Liste « qui es-tu »
+(function(){
+  const sel = $("moi");
+  let html = '<option value="">— Choisir —</option>';
+  for (const g of Object.keys(GROUPES)) {
+    html += `<optgroup label="Groupe ${g}">` + GROUPES[g].map(n => `<option${n === moi ? " selected" : ""}>${esc(n)}</option>`).join("") + "</optgroup>";
+  }
+  sel.innerHTML = html;
+  sel.addEventListener("change", () => { moi = sel.value; ecrireMoi(moi); rendre(); });
+})();
+
+$("prev").addEventListener("click", () => decale(-1));
+$("next").addEventListener("click", () => decale(1));
+$("today").addEventListener("click", () => { jourVu = sansHeure(NOW); rendre(); });
+rendre();
+</script>
+</body>
+</html>
